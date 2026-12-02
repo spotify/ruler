@@ -69,6 +69,18 @@ class OwnershipFileParserTest {
     }
 
     @Test
+    fun `Entries with global tags are rejected instead of constructing arbitrary types`(@TempDir targetDir: File) {
+        val ownershipFile = targetDir.resolve("ownership.yaml")
+        ownershipFile.writeText("""
+            - !!java.util.HashMap
+              identifier: :foo:bar
+              owner: team-a
+        """.trimIndent())
+
+        assertThrows<IllegalStateException> { parser.parse(ownershipFile) }
+    }
+
+    @Test
     fun `Entries without all required fields lead to an exception`(@TempDir targetDir: File) {
         val ownershipFile = targetDir.resolve("ownership.yaml")
         ownershipFile.writeText("""

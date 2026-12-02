@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added supper for Android Gradle Plugin 7.4.x
 
+### Security
+
+- Updated SnakeYAML to 2.7 to fix the deserialization vulnerability in 1.30 (CVE-2022-1471)
+
 ## [2.0.0-alpha-2] - 2023-03-31
 
 ### Added
